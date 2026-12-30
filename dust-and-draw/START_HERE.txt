@@ -1,0 +1,65 @@
+DUST & DRAW — V5 CINEMATIC EDITION
+Original Western arcade game by DYNAMI | Lens Studio 5.x import kit (not a complete .lsproj).
+
+WHAT'S NEW
+A skippable ~1.25 second cinematic zoom-out on the first launch, the player guns rise, and a tumbleweed crosses the street. The first tap immediately starts the speedrun. Hit by tapping when the moving sight is inside the gold zone. One miss ends the run. Tap for an immediate rematch. Hit opponents remain fallen until the player taps for the next duel. The final boss has a longer cinematic fall; the stopwatch stops at the final hit, not the animation.
+Five locations (sunset saloon, canyon, sandstorm, night and courthouse finale), five character designs with matching downed sprites, ten levels, progressively faster sight and smaller gold zone. A dust-storm visual tint and night lighting keep the gold zone readable. Each duel has a name.
+Fifteen randomized humorous Western defeat taunts; six achievement titles; original music, boss music and three sound effects. Non-graphic fictional characters and arcade visuals. Victory poster retains real rank and time, with a challenge/share message before ranking. Players can capture/share with Snapchat's own camera controls; no automatic share or message sending is implemented.
+
+FIRST-TIME SETUP
+1. New blank Lens Studio project. Import all PNG/JPG assets from Assets, MP3 files from Audio, and Scripts/DustAndDraw.js. Do not import Tests or Preview.html.
+2. Create these 12 Screen Image objects as siblings beneath ONE Full Frame Region, under the Orthographic Camera. Assign each texture and separate flat/unlit material (white tint, alpha 1, normal blend, depth off). Separate materials are essential; script swaps textures on specific images only.
+   Object        | Texture            | Stretch mode
+   Background    | western_town       | Stretch
+   Enemy         | outlaw             | Fit
+   Guns          | dual_revolvers     | Stretch
+   Rail          | aim_rail           | Stretch
+   Target        | target_zone        | Stretch
+   Marker        | aim_marker         | Fit
+   Smoke         | gun_smoke          | Fit
+   Flash         | shot_flash         | Fit
+   Tint          | red_tint           | Stretch
+   Result        | wasted_western     | Stretch
+   Title         | title_sign         | Fit
+   HUD           | hud_panel          | Stretch
+   Keep them in that order, same camera render layer, increasing render order 0–11 if necessary. Default anchors and offsets are fine; script positions them all.
+3. Add 4 Screen Text objects as siblings under the same Full Frame Region: LevelText, PromptText, QuoteText, TimerText. Center both ways, color #FFF0D0, Size To Fit ON, bold slab-serif/serif font. Text must render above HUD. TimerText should use the largest maximum size.
+4. Attach DustAndDraw.js to HUD. Assign the 11 visual components and 4 text components to their matching fields. Assign the texture inputs as below. Each optional V5 field can fall back gracefully if unassigned, but assign all for intended visuals.
+
+   Script field       | Asset name
+   Fallen Texture     | outlaw_fallen
+   Wasted Texture     | wasted_western
+   Legend Texture     | legend_poster
+   Tumbleweed Texture | tumbleweed
+   Canyon Texture     | bg_canyon
+   Sandstorm Texture  | bg_sandstorm
+   Moonlight Texture  | bg_moonlight
+   Courthouse Texture | bg_courthouse
+   Rook Texture       | foe_rook
+   Rook Fallen        | foe_rook_fallen
+   Viper Texture      | foe_viper
+   Viper Fallen       | foe_viper_fallen
+   Sheriff Texture    | foe_sheriff
+   Sheriff Fallen     | foe_sheriff_fallen
+   Marshal Texture    | foe_marshal
+   Marshal Fallen     | foe_marshal_fallen
+   Western Theme      | western_theme
+   Boss Theme         | boss_theme
+   Shot Sound         | shot
+   Hit Sound          | hit
+   Fail Sound         | fail
+
+   Enable Sound = checked, Full Screen Tap = checked. The script creates its audio players automatically; separate existing manual audio scripts are not needed. Music and SFX play simultaneously.
+5. Add a Leaderboard Module asset (Asset Browser +, search Leaderboard Module). Assign it to Leaderboard Module field. If your build cannot support this asset, keep it blank for local game only. If script import fails because the asset type is unrecognized, remove only the @input Asset.LeaderboardModule line and update Lens Studio before enabling global rankings.
+6. Save/reset preview. Logger should say [Dust & Draw] Ready. Tap anywhere to start. Test the hit, miss, immediate rematch and ten-level route. Pair phone, test audio, tap accuracy, poster layout and UI safe areas. The asset pack is optimized for mobile, but Lens Studio's actual published package size must be checked before publishing.
+7. Optional: use the current result poster as Lens preview, record actual gameplay for review. Preview.html is a mock results screen with illustrative values, not Lens gameplay.
+
+UPGRADING FROM V4
+Keep existing hierarchy and all assigned fields. Import the new bg_*.jpg, foe_*.png, tumbleweed.png, Audio MP3 files and latest script. Replace old script/component (do NOT run both) and reconnect old input fields if needed. For reduced texture memory use the optimized base textures in this kit too (same names); avoid leaving duplicate unused large assets. Result Image MUST remain Stretch. Connect the new inputs listed above. No additional Screen Image or Screen Text objects needed. V3 users additionally need legend_poster; V2 users additionally need TimerText and the leaderboard asset.
+
+LEADERBOARD
+Board name: DustAndDrawCinematicV5 (new board for the revamped edition; does not mix previous version records). Ascending integer milliseconds. Default one-year record lifetime. Stop timer immediately on a miss or final correct shot; only completed runs submitted after the player taps CLAIM YOUR RANK. Slower runs do not overwrite a returned faster personal best. Tap elsewhere for private rematch. Unavailable result displays retry and does not invent rankings. Check real rankings with two consenting Snapchat accounts after pairing/publishing. Do not rename board once live.
+Official API: https://developers.snap.com/lens-studio/api/lens-scripting/classes/Built-In.Leaderboard.html
+
+TEST STATUS AND LIMITATIONS
+Node mock tests cover cinematic transition, texture changes, audio triggers, all ten levels, fall states, random defeat text, instant rematch, elapsed time, opt-in and mock leaderboard responses. Native Lens Studio/phone rendering, audio playback/loop seam, real leaderboard and Snap review remain untested. Generated sound files were checked for decodability, durations and levels, but audible listening was unavailable in our environment. Original generated audio WAVs/continuations were retained privately; only compressed playback MP3s are in the Lens kit.

@@ -1,0 +1,2 @@
+PASS: cinematic hook, tumbleweed and smoke restoration, 10 progressively difficult duels, 5 environments, 5 enemy/fallen sets, regular and boss music, recoil, manual next duel, boss defeat, WASTED, randomized taunts, titles, direct rematch.
+PASS: stopwatch, final-hit stop, full inter-round time, failed-run stop, real rank callback, explicit opt-in, ascending milliseconds, best protection, offline/timeout, local fallback.

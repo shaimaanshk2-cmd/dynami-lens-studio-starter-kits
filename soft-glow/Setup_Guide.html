@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soft Glow • Lens Studio Setup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f2ef;color:#382e35;font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.65}
+main{max-width:930px;margin:auto;padding:32px 20px 70px}header{display:flex;align-items:center;gap:26px;padding:32px;background:linear-gradient(125deg,#fff7ed,#ebc3ca);border-radius:27px;border:1px solid #e9d6d2}
+header img{width:118px;height:118px;border-radius:26px;box-shadow:0 4px 24px #984d7040}h1{font-size:clamp(34px,6vw,65px);line-height:1;margin:0;color:#6b354e;letter-spacing:-.055em}h2{font-size:1.4rem;margin:0 0 12px;color:#783c58}h3{font-size:1.05rem;color:#783c58;margin:22px 0 5px}
+p{margin:8px 0}small{color:#715866}.sub{font-size:.87rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:#83536b;margin-bottom:8px}section{background:white;border:1px solid #eadedc;border-radius:22px;padding:24px;margin-top:18px}li{margin:8px 0}ol,ul{padding-left:23px}code{font-size:.88em;background:#f5ecf1;border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}a{color:#843c62}table{width:100%;border-collapse:collapse;font-size:.91rem}td,th{text-align:left;padding:11px 10px;border-bottom:1px solid #f0e5e5;vertical-align:top}th{background:#fbf2f4;color:#6b354e}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.preset{padding:15px;border:1px solid #eadedc;border-radius:14px}.band{height:44px;border-radius:9px;margin:7px 0 12px}.note{padding:12px 15px;border-left:3px solid #d4a0b3;background:#fbf1f5;border-radius:0 10px 10px 0}.tree{background:#332c36;color:#fce9ee;padding:18px;border-radius:13px;overflow:auto;font-family:monospace;white-space:pre;font-size:14px;line-height:1.7}.check{list-style:none;padding:0}.check li::before{content:"□ ";color:#a65e7f;font-weight:bold}.footer{font-size:.85rem;color:#72565f;text-align:center;margin-top:30px}@media(max-width:590px){main{padding:12px}header{padding:20px;gap:15px}header img{width:80px;height:80px}section{padding:17px}.grid{grid-template-columns:1fr}table{font-size:.8rem}td,th{padding:7px 4px}}@media print{body{background:white}section{break-inside:avoid}main{max-width:none}a{color:inherit}}
+</style></head><body><main>
+<header><img src="Icon/Soft_Glow_Icon.png" alt="Soft Glow lens icon"><div><div class="sub">Lens Studio starter kit</div><h1>Soft Glow</h1><p>Four understated looks. Tap to change. Keep your features natural.</p></div></header>
+<section><h2>1. Your four looks</h2><div class="grid">
+<div class="preset"><strong>Soft Pink</strong><div class="band" style="background:linear-gradient(110deg,#9c6e61,#e5ac9f,#f6d4d4)"></div>Soft rose midtones, neutral highlights and a delicate tint.</div>
+<div class="preset"><strong>Peach Glow</strong><div class="band" style="background:linear-gradient(110deg,#936447,#dda17e,#ffe1bd)"></div>Warm peach tones with a gentle sunlit look.</div>
+<div class="preset"><strong>Dreamy Glow</strong><div class="band" style="background:linear-gradient(110deg,#937b82,#d9b4bd,#f5e2dc)"></div>Soft contrast, muted colours and a creamy atmosphere.</div>
+<div class="preset"><strong>Natural Glow</strong><div class="band" style="background:linear-gradient(110deg,#8c6255,#c69b85,#f4d9c7)"></div>Near-neutral colour, minimal correction and lightly balanced midtones.</div>
+</div><small>Illustrative palettes, not camera renders. The real appearance depends on the original lighting and camera.</small></section>
+<section><h2>2. What's ready — and what you build</h2>
+<table><tr><th>Included / ready to import</th><th>Manual setup in Lens Studio</th></tr>
+<tr><td>Four original colour LUT PNGs (256 × 16, 16 levels per RGB axis)</td><td>A Color Correction scene object for each LUT, with its texture assigned</td></tr>
+<tr><td>JavaScript for tap cycling, optional debug log and starting preset</td><td>Controller object, Script component and four inspector connections</td></tr>
+<tr><td>Original 320 × 320 PNG icon and editable SVG source</td><td>Select PNG as the project icon and publish</td></tr>
+<tr><td>Neutral identity LUT, guide and optional LUT generator</td><td>Native face retouch, localized blush/lip gloss if desired, camera preview tests</td></tr></table>
+<p class="note"><strong>This is not an .lsproj file.</strong> The kit contains assets and assembly instructions. It does not include Snapchat's proprietary face-tracking models or a ready-made face makeup mesh. The LUTs change color only: they cannot smooth skin, remove dark circles, or add local makeup by themselves.</p></section>
+<section><h2>3. Create the project</h2><ol>
+<li>Extract the ZIP (right-click → Extract All on Windows). Keep the folders together.</li>
+<li>Open Lens Studio. Use a new blank camera project or a simple face template. If the template already has heavy retouching, face reshaping, or colour filters, disable those first.</li>
+<li>In the Asset Browser (called Resources in older versions), drag all four PNGs from <code>Textures</code> into the project. Do not drag them into the Scene Hierarchy.</li>
+<li>Keep the LUT textures at their original resolution and avoid lossy texture compression, mipmaps and resizing where those controls are exposed. They are data textures, not photo images.</li>
+</ol></section>
+<section><h2>4. Add the color effects</h2><ol>
+<li>In Scene Hierarchy click +, search <strong>Color Correction</strong> and choose a standard built-in Color Correction post effect. In older Lens Studio versions this is under Post Effects. The effect should have a custom lookup texture slot.</li>
+<li>Rename the resulting object <strong>Soft Pink</strong>. In Inspector select <strong>Main Texture / Color Lookup Texture</strong> (the exact label depends on the version), then choose <code>Soft_Pink_LUT.png</code>. Start at the alpha value shown below.</li>
+<li>Create three more Color Correction objects individually. Assign the other three PNGs in the same way. Avoid shared edited material instances: changing one texture must not change the others. If it does, duplicate the material per object, or create fresh effects from the Add menu.</li>
+<li>All four should be in the same post-effect camera/layer as the original effect, at a render order that grades the camera feed after face retouch/makeup. Do not put any of the four inside another preset object.</li>
+<li>Before adding the script, enable Soft Pink and disable the other three (toggle their scene objects). Preview each individually.</li>
+</ol><table><tr><th>Scene object</th><th>Texture file</th><th>Initial Alpha</th></tr>
+<tr><td>Soft Pink</td><td>Soft_Pink_LUT.png</td><td>90%</td></tr>
+<tr><td>Peach Glow</td><td>Peach_Glow_LUT.png</td><td>90%</td></tr>
+<tr><td>Dreamy Glow</td><td>Dreamy_Glow_LUT.png</td><td>85%</td></tr>
+<tr><td>Natural Glow</td><td>Natural_Glow_LUT.png</td><td>100%</td></tr></table>
+<p class="note">If the Inspector only shows a material, select the effect's material and find its texture and alpha fields. Preserve the type of the Color Correction effect. Don't use a Screen Image: it would display rainbow-looking LUT pixels instead of grading the camera.</p></section>
+<section><h2>5. Add tap-to-switch</h2>
+<ol><li>Drag <code>Scripts/SoftGlowSwitcher.js</code> into the Asset Browser. In Scene Hierarchy click + and add an empty Scene Object. Rename it <strong>SoftGlowController</strong>.</li>
+<li>Select SoftGlowController, then use Add Component → Script in Inspector and choose the imported JavaScript asset. Alternatively drag the script asset onto the empty object if your version supports this.</li>
+<li>In the new Script component, fill all four inputs using objects from <strong>Scene Hierarchy</strong>, not LUT textures from Asset Browser.</li>
+</ol>
+<table><tr><th>Script field</th><th>Drag this Scene Object</th></tr><tr><td>Soft Pink</td><td>Soft Pink</td></tr><tr><td>Peach Glow</td><td>Peach Glow</td></tr><tr><td>Dreamy Glow</td><td>Dreamy Glow</td></tr><tr><td>Natural Glow</td><td>Natural Glow</td></tr><tr><td>Start Preset</td><td>Soft Pink (0), or Natural Glow (3)</td></tr><tr><td>Capture Taps</td><td>On for full-screen cycling; turn off if native gestures conflict</td></tr><tr><td>Debug Log</td><td>On for testing; Off for publish</td></tr></table>
+<h3>Example hierarchy</h3><div class="tree">Camera / effect camera objects (from template)
+  Face Retouch          [optional, always enabled]
+  Color Correction group
+    Soft Pink           [enabled on start]
+    Peach Glow          [disabled]
+    Dreamy Glow         [disabled]
+    Natural Glow        [disabled]
+SoftGlowController      [always enabled, script here]</div>
+<small>Illustrative hierarchy: keep the exact camera/layer arrangement created by your template's built-in objects. The script controller must never be a child of a preset.</small>
+<p>Click Preview reset. Tap the camera preview: <strong>Soft Pink → Peach Glow → Dreamy Glow → Natural Glow → Soft Pink.</strong> The script enables exactly one effect at a time. No visible labels or permanent watermark. Double-tap and pinch are requested to pass through; verify them in Snapchat.</p>
+</section>
+<section><h2>6. Optional native beauty effects</h2><h3>Natural face retouch</h3>
+<ol><li>Add <strong>Face Retouch</strong> from Scene Hierarchy +. If your template already has one, edit that instead of adding a duplicate.</li><li>Use the manual / non-auto controls if available and enable Soft Skin only. Start at approximately <strong>10–15%</strong> intensity, then compare against the original face in Preview.</li><li>Enable ML Retouch only if it gives a restrained result on the target devices. Avoid combining strong ML and legacy blur. Switch teeth whitening, eye whitening and eye reshaping off for a natural default. Leave face geometry unchanged.</li></ol>
+<h3>Optional blush and lip tint</h3><p>Search the Asset Library for <strong>2D Makeup Helper</strong>, import it and follow its prefab instructions. Select the built-in blush and lip tint/gloss and reduce their opacity. If your Lens does not need makeup, skip this step.</p>
+<table><tr><th>Look</th><th>Blush suggestion</th><th>Lip/gloss suggestion</th></tr><tr><td>Soft Pink</td><td>Muted rose, 8–12%</td><td>Sheer rose, 5–8%</td></tr><tr><td>Peach Glow</td><td>Soft peach, 8–12%</td><td>Sheer warm tint, 5–8%</td></tr><tr><td>Dreamy Glow</td><td>Dusty rose, 4–8%</td><td>Clear gloss, 5%</td></tr><tr><td>Natural Glow</td><td>Off</td><td>Off</td></tr></table>
+<p>These are starting suggestions, not settings in the supplied LUTs. For beginner setup leave makeup off or use one subtle neutral shared makeup helper. To vary makeup per preset, create separate effect groups that include the corresponding makeup objects while preserving their required camera/layer and tracking setup; then assign those group objects to the script. Verify they activate/deactivate together. Avoid fixed screen overlays for makeup because they do not follow the face.</p></section>
+<section><h2>7. Troubleshooting</h2><table><tr><th>What you see</th><th>What to check</th></tr>
+<tr><td>Rainbow rectangle</td><td>Remove the Screen Image and use Color Correction with the PNG in its lookup texture slot.</td></tr>
+<tr><td>Unexpected colors or strong banding</td><td>Temporarily assign <code>Extras/Neutral_Identity_LUT.png</code> at full alpha. It should make almost no change. If it does, check the effect type and compression. Never resize the LUT to a square.</td></tr>
+<tr><td>All presets identical</td><td>Check that the materials are independent and that the four textures are assigned correctly. Inspect each effect with the switcher disabled.</td></tr>
+<tr><td>Tap does nothing</td><td>Check the Script component has all four distinct Scene Object inputs. Check Logger with Debug Log on and reset the preview. Ensure controller is enabled, Capture Taps is on, and another script isn't overriding touch blocking.</td></tr>
+<tr><td>Too smooth or too bright</td><td>Lower the native retouch amount or turn it off, and reduce LUT Alpha. Test the original and processed feed side by side.</td></tr>
+</table></section>
+<section><h2>8. Preview and publish</h2>
+<ul class="check"><li>Try all four grades on several skin tones in daylight, indoor light and low light.</li><li>Check facial pores and texture remain visible and shadows do not become washed out.</li><li>Test rear camera too: colour grades should work without a face; face retouch needs tracking.</li><li>Try fast taps, double-tap camera flip, pinch zoom, capture and video recording on device.</li><li>Test performance on at least one phone using Lens Studio preview/pairing and review any warnings.</li><li>In Project Info, set the name to <strong>Soft Glow</strong> and use <code>Icon/Soft_Glow_Icon.png</code>. Snapchat crops the square icon to a circle.</li><li>Suggested keywords: soft glow, natural, beauty, selfie, peach, pink, dreamy, camera.</li><li>Use the submission workflow to publish when the on-device preview is correct.</li></ul>
+<p class="note"><strong>Validation status:</strong> LUT geometry, PNG assets and JavaScript logic were checked outside the engine. The kit has not been opened or tested in a live Lens Studio runtime on a phone; use the preview steps before publishing. Menu names may vary by version.</p></section>
+<section><h2>Official references</h2><ul><li><a href="https://docs.lensstudio.com/develop/foundation/graphics-materials-and-particles/materials/post-effects">Color correction and custom LUT workflow</a> (Snap)</li><li><a href="https://docs.lensstudio.com/develop/capabilities/ar/face/face-retouch">Face Retouch</a> (Snap)</li><li><a href="https://docs.lensstudio.com/develop/capabilities/ar/face/makeup">2D Makeup Helper</a> (Snap)</li><li><a href="https://docs.lensstudio.com/api/lens-scripting/TapEvent">TapEvent</a> and <a href="https://docs.lensstudio.com/api/lens-scripting/TouchDataProvider">TouchDataProvider</a> (Snap)</li><li><a href="https://developers.snap.com/lens-studio/4.55.1/references/guides/publishing/configuring/creating-an-icon">Lens icon dimensions</a> (Snap)</li></ul></section>
+<div class="footer">SOFT GLOW • Starter kit for Shaimaan Shaikh</div></main></body></html>

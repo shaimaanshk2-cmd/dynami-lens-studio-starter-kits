@@ -1,0 +1,24 @@
+SOFT GLOW — Snapchat Lens Studio starter kit
+==========================================
+Open Setup_Guide.html in your browser for the full beginner instructions.
+Do not try to open the ZIP as a Lens Studio project.
+
+QUICK START
+1. Extract the entire ZIP to a folder.
+2. Launch Lens Studio and create a new Face/Blank project.
+3. Drag the four PNGs inside Textures into the Asset Browser.
+4. Add four Color Correction effects, assigning one custom LUT to each.
+5. Name them Soft Pink, Peach Glow, Dreamy Glow and Natural Glow.
+6. Add a new empty object named SoftGlowController. Import
+   Scripts/SoftGlowSwitcher.js into the Asset Browser; attach it to the object.
+7. Fill the four Scene Object fields on its Script component by dragging
+   their respective objects from the Scene Hierarchy.
+8. Preview: tap repeatedly to cycle through the four looks.
+9. Add one subtle built-in Face Retouch effect if desired. Keep strength low.
+10. Set Icon/Soft_Glow_Icon.png as the Lens icon in Project Info.
+
+This is an asset kit, not a prebuilt .lsproj. Face Retouch and optional
+makeup masks must be created using native Lens Studio features.
+Read the guide for detailed setup, troubleshooting and a publishing checklist.
+
+Created for Shaimaan Shaikh | December 2026

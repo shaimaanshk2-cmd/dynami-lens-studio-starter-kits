@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2027 Spoilers | Installation Guide</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#171a21;font:16px/1.6 system-ui,sans-serif}main{max-width:900px;margin:0 auto;background:white;padding:clamp(20px,5vw,54px)}header{background:#181b25;color:white;padding:28px;border-radius:20px}header h1{font-size:36px;line-height:1;margin:9px 0 15px}header p{margin:0}.tag{display:inline-block;background:#e3ff51;border-radius:20px;padding:2px 10px;color:#171a21;font-weight:800;font-size:12px}h2{font-size:25px;line-height:1.2;margin:34px 0 12px}h3{margin-bottom:6px}a{color:#35548f}li{margin:5px 0}code,pre{font-family:Consolas,monospace;background:#eef0f3}code{padding:2px 5px;border-radius:5px}pre{white-space:pre-wrap;padding:16px;border-radius:12px;line-height:1.4}.note{background:#f3f7dd;border-left:4px solid #90aa15;padding:12px 16px;margin:14px 0}.warn{background:#fff1e4;border-left:4px solid #da7e35;padding:12px 16px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.grid img{width:100%;background:#737985;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #ddd;padding:9px;text-align:left;vertical-align:top}th{background:#181b25;color:#fff}.scroll{overflow-x:auto}small{color:#5f6470}@media(max-width:580px){.grid{grid-template-columns:1fr}}@media print{body{background:white}main{padding:0}h2{break-after:avoid}table{break-inside:avoid}}
+</style></head><body><main>
+<header><span class="tag">LENS STUDIO 5.x · FONT UPDATE</span><h1>2027 Spoilers</h1><p>12 months. 100 possible outcomes. One chaotic year.</p></header>
+<p>This version uses the approved comic-sticker UI with softer, legible comic-style fonts and sentence-case predictions. Tap once to start January, wait for the spin to stop, and react for as long as you like. Every subsequent tap starts the next month. December stays visible until tapped to replay. No mouth tracking, face gestures, or automatic progression.</p>
+<div class="note"><strong>Start here:</strong> Extract the entire ZIP first. Open <a href="Preview.html">Preview.html</a> in Chrome or Edge for the offline mock game. It uses the actual controller's roulette logic and a simulated selfie-camera area.</div>
+<h2>1. Prepare Lens Studio</h2>
+<ol><li>Download <a href="https://ar.snap.com/download">Lens Studio</a> and sign in.</li><li>Create a blank Snapchat project or simple Selfie AR project. Save as <strong>2027 Spoilers</strong>.</li><li>Open Scene Hierarchy, Asset Browser, Inspector, Preview and Logger. Keep the existing camera feed. Select front/selfie camera for preview.</li><li>If you assembled the first kit already, replace the old card texture and script contents, then update the text positions and new spinSeconds input below. Remove any other auto-advance or mouth-trigger scripts.</li></ol>
+<h2>2. Import the new art</h2>
+<div class="grid"><div><ol><li>Drag <code>Assets/roulette_card.png</code> into Asset Browser as a texture. It's the complete transparent comic artwork, including the static title and all blank UI slots.</li><li>In Scene Hierarchy, click + → <strong>Screen Image</strong>. Rename it <code>RouletteCard</code>.</li><li>Assign the imported texture to the Image component. Use an unlit screen image material, preserve alpha, and set the image to fill the Screen Transform.</li><li>Place it at the top of the selfie frame. Keep the face below the art.</li></ol></div><div><img src="Assets/roulette_card.png" alt="New transparent comic roulette card"/><small>The static card includes a purple month pill, cream prediction box, red category pill, black progress bar and lime tap button.</small></div></div>
+<p><code>lens_icon.png</code> is a suggested matching submission icon. Check the current upload requirements before publishing.</p>
+<h2>3. Create the editable text</h2>
+<p>Click Scene Hierarchy + → Screen Text five times. Name each as shown. Add one extra static Screen Text <code>Exclaim</code> with a bold black exclamation mark (!), placed over the red comic starburst. It is decorative and does not connect to the script. Every object should share the same 2D camera / Screen Region. Ensure text renders over the card.</p>
+<pre>2D Camera / Orthographic Camera
+└── Screen Region (Full Frame)
+    ├── RouletteCard      [Screen Image]
+    ├── MonthText         [Screen Text]
+    ├── PredictionText    [Screen Text]
+    ├── StatusText        [Screen Text]
+    ├── ProgressText      [Screen Text]
+    ├── InstructionText   [Screen Text]
+    └── Exclaim           [Screen Text, static !]
+GameController             [Script component]</pre>
+<p>These are logical names. Your editor may name the 2D camera/region differently. All text should have centered horizontal and vertical alignment, solid text fill, no editable keyboard, and Size To Fit enabled. Select the supplied fonts in the next section. The progress bar uses Gabarito, which supports both ● and ○.</p>
+<h3>Suggested Screen Transform anchors</h3>
+<p>All rows below assume Full Frame parent and normalized bounds, left/bottom = -1, right/top = 1. The artwork is 1429 × 1100 pixels. These coordinates approximate its original aspect on a 9:16 camera. For other aspect ratios, adjust the image and its text together in the 2D Scene panel. Set offsets/padding to zero, pivot centered and scale 1. The six text objects should line up with the blank slots.</p>
+<div class="scroll"><table><thead><tr><th>Object</th><th>Left</th><th>Right</th><th>Bottom</th><th>Top</th><th>Initial text / color / size</th></tr></thead><tbody>
+<tr><td>RouletteCard</td><td>-.84</td><td>.84</td><td>.10</td><td>.82</td><td>Transparent art texture</td></tr>
+<tr><td>MonthText</td><td>-.286</td><td>.286</td><td>.501</td><td>.551</td><td>Your 2027 / cream / 20</td></tr>
+<tr><td>PredictionText</td><td>-.487</td><td>.353</td><td>.330</td><td>.489</td><td>Blessed or cooked? / black / 38</td></tr>
+<tr><td>StatusText</td><td>-.319</td><td>.286</td><td>.271</td><td>.316</td><td>Ready? / black / 16</td></tr>
+<tr><td>ProgressText</td><td>-.403</td><td>.403</td><td>.213</td><td>.248</td><td>○○○○○○○○○○○○ 0/12 / cream / 13</td></tr>
+<tr><td>InstructionText</td><td>-.454</td><td>.454</td><td>.122</td><td>.190</td><td>Tap to start / black / 23</td></tr>
+<tr><td>Exclaim</td><td>.403</td><td>.588</td><td>.273</td><td>.352</td><td>! / black / 32</td></tr>
+</tbody></table></div>
+<h3>Import the exact fonts (included in the ZIP)</h3>
+<ol><li>Open the extracted <code>Fonts</code> folder. Drag the four <code>.ttf</code> files into Lens Studio's Asset Browser, or use + → Import Asset. The supplied OFL license text files are for reference and do not need importing.</li><li>Select each Screen Text in Scene Hierarchy. In its Inspector Text component choose the correct Font or Font Source asset using the mapping below. Leave artificial bold and italic styling disabled, because the files already contain the correct weights.</li><li>Verify Size To Fit and center alignment, with multiline wrapping for predictions. The font choices are also embedded in the offline browser preview, so it needs no internet after extraction.</li></ol>
+<table><thead><tr><th>Text object</th><th>Font asset</th><th>Weight</th></tr></thead><tbody>
+<tr><td>PredictionText</td><td>Gabarito-SemiBold.ttf</td><td>600</td></tr>
+<tr><td>MonthText</td><td>Fredoka-Medium.ttf</td><td>500</td></tr>
+<tr><td>StatusText</td><td>BalsamiqSans-Bold.ttf</td><td>700</td></tr>
+<tr><td>InstructionText</td><td>Gabarito-Medium.ttf</td><td>500</td></tr>
+<tr><td>ProgressText</td><td>Gabarito-Medium.ttf</td><td>500</td></tr>
+<tr><td>Exclaim</td><td>Gabarito-SemiBold.ttf</td><td>600</td></tr>
+</tbody></table>
+<p>Allow PredictionText to wrap to 2–3 lines. Sentence-case results preserve the original punctuation and are easier to read. The script uses darker colored inks on cream and coral backgrounds. Month and progress should be cream or white; instructions black. Gabarito contains both progress glyphs. Test long predictions and adjust size in Preview if necessary. The four font files are distributed under their respective SIL Open Font Licenses, included in <code>Fonts</code>.</p>
+<div class="note">On device, verify that Snapchat capture controls remain usable, card edges stay inside the screen and the overlay leaves room for a selfie. The graphic is fixed screen-space art, not actually attached to the head. Move the card and all text together if adjusting.</div>
+<h2>4. Add or replace the controller</h2>
+<ol><li>In Asset Browser choose + → JavaScript. Name it <code>Spoilers2027</code> (or open the existing script).</li><li>Open extracted <code>Scripts/Spoilers2027.js</code> in Notepad. Copy its entire contents and paste over the JavaScript asset's contents in Lens Studio. Save.</li><li>Add an empty SceneObject <code>GameController</code> or use the existing controller. Add a Script component and assign the script asset. Only attach it once.</li><li>Assign the five Text component inputs as shown. Do not import the JSON or test file into Lens Studio.</li></ol>
+<h2>5. Inspector inputs</h2>
+<table><thead><tr><th>Script input</th><th>Assignment</th></tr></thead><tbody>
+<tr><td>Month Text</td><td>MonthText / Text component</td></tr>
+<tr><td>Prediction Text</td><td>PredictionText / Text component</td></tr>
+<tr><td>Status Text</td><td>StatusText / Text component</td></tr>
+<tr><td>Progress Text</td><td>ProgressText / Text component</td></tr>
+<tr><td>Instruction Text</td><td>InstructionText / Text component</td></tr>
+<tr><td>Spin Seconds</td><td>1.3 (speed of each roulette spin)</td></tr>
+<tr><td>Enable Full Screen Tap</td><td>On (tap anywhere when waiting for the player)</td></tr>
+</tbody></table>
+<div class="warn"><strong>Touch behavior:</strong> The controller enables Snap's global touch blocking when waiting for a tap and restores the prior setting during a spin or when the script is disabled/destroyed. Check actual recording and camera controls on your phone. If another system conflicts with touch blocking, turn it off and configure a screen-image interaction mechanism; otherwise taps may not reach the controller. No mouth/face tracking is required.</div>
+<h2>6. Test before publishing</h2>
+<ol><li>Restart the Preview. It should read Your 2027, Blessed or cooked?, Ready? and Tap to start.</li><li>Tap once. January spins for approximately 1.3 seconds; result and category appear. Taps during a spin are ignored.</li><li>Wait as long as you like. The prediction and month must not change. Tap to continue to February. Repeat through December.</li><li>After December, tap once to start a fresh randomized year. There are 3 unique results from each of 4 categories per session.</li><li>Use Preview Lens / Pair Your Device in Lens Studio. Scan the displayed Snapcode in Snapchat and push the lens to your phone. Test tap responsiveness, recording, long prediction text and live/capture safe regions.</li></ol>
+<h3>Troubleshooting</h3>
+<table><thead><tr><th>Problem</th><th>Check</th></tr></thead><tbody>
+<tr><td>Card but no game text</td><td>Assign five Text inputs; place text in front of the Image on the same 2D camera. Check Logger.</td></tr>
+<tr><td>Tap does not start/advance</td><td>Enable Full Screen Tap, verify the script is enabled, remove any conflicting touch scripts. Slow down taps while the roulette is spinning.</td></tr>
+<tr><td>Still starts with face gesture</td><td>Make sure only the new script is attached; remove earlier behavior/controller scripts.</td></tr>
+<tr><td>Text does not line up</td><td>Use the anchor table; make all objects siblings under the same Full Frame region. Check aspect ratio, wrapping, font and size-to-fit.</td></tr>
+<tr><td>Logger asks for five inputs</td><td>Assign all five Text components, then restart Preview.</td></tr>
+</tbody></table>
+<h2>7. Publish</h2>
+<p>After device testing, use Publish Lens and set the name to <strong>2027 Spoilers</strong>. Suggested description: “Tap to find out if 2027 is blessed or cooked. 12 months of random plot twists. Just for fun!” Submit for review, manage it in <a href="https://my-lenses.snapchat.com/">My Lenses</a>, and share the Lens link/Snapcode after approval. Earnings and approval are not guaranteed.</p>
+<h2>8. Test status and design choices</h2>
+<p>The controller passed Node syntax checks and 102 complete simulated games (1,224 final predictions). Tests hold every monthly result for 60 simulated seconds, verify no automatic advance, exact month order, tap-only progression, ignored mid-spin taps, replay and balanced unique outcomes. The standalone preview uses the same JavaScript controller with mocked events. The artwork follows the approved comic aesthetic and includes an optional static exclamation mark. The art itself is generated, and dynamic text is separate to allow any of the 100 predictions.</p>
+<p><strong>Not tested:</strong> The actual Lens Studio and Snapchat runtime, and the local browser visual preview could not be launched in the build environment. Phone testing is required. This is an import-ready starter kit, not a native project or published binary. We removed all mouth-open events and automatic timers between months; total recording duration depends on the player.</p>
+<h2>Official Snap API references</h2>
+<ul>
+<li><a href="https://developers.snap.com/lens-studio/api/lens-scripting/classes/Built-In.TapEvent.html">TapEvent</a> — screen tap callback.</li>
+<li><a href="https://developers.snap.com/lens-studio/api/lens-scripting/classes/Built-In.UpdateEvent.html">UpdateEvent</a> — frame delta.</li>
+<li><a href="https://developers.snap.com/lens-studio/api/lens-scripting/classes/Built-In.Text">Text</a> and <a href="https://developers.snap.com/lens-studio/api/lens-scripting/classes/Built-In.TextFill">TextFill</a> — changing text and solid colors.</li>
+<li><a href="https://developers.snap.com/lens-studio/api/lens-scripting/classes/Built-In.TouchDataProvider.html">TouchDataProvider</a> — touch blocking.</li>
+<li><a href="https://developers.snap.com/lens-studio/api/lens-scripting/classes/Built-In.OnStartEvent">OnStartEvent</a>, <a href="https://developers.snap.com/lens-studio/api/lens-scripting/classes/Built-In.OnEnableEvent.html">OnEnableEvent</a>, <a href="https://developers.snap.com/lens-studio/api/lens-scripting/classes/Built-In.OnDisableEvent.html">OnDisableEvent</a>, <a href="https://developers.snap.com/lens-studio/api/lens-scripting/classes/Built-In.OnDestroyEvent.html">OnDestroyEvent</a> — initialization and cleanup.</li>
+<li><a href="https://developers.snap.com/lens-studio/features/scripting/scripting-example">Scripting example</a>, <a href="https://developers.snap.com/lens-studio/features/scripting/script-editor">Script editor</a> — script components and Inspector.</li>
+<li><a href="https://developers.snap.com/lens-studio/assets-pipeline/importing-and-exporting-resources">Importing resources</a> and <a href="https://developers.snap.com/lens-studio/features/text/rich-text">Rich text and font sources</a> — font imports and assignment.</li>
+<li><a href="https://developers.snap.com/lens-studio/assets-pipeline/2d/image">Image</a>, <a href="https://developers.snap.com/lens-studio/lens-studio-workflow/scene-set-up/2d/screen-transform-properties">Screen Transform properties</a> — screen images and responsive positioning.</li>
+<li><a href="https://developers.snap.com/lens-studio/lens-studio-workflow/lens-studio-interface/panels">Panels / preview</a> and <a href="https://www.developers.snap.com/lens-studio/4.55.1/references/guides/general/pairing-to-snapchat">Pairing (older UI reference)</a>.</li>
+<li><a href="https://developers.snap.com/lens-studio/4.55.1/references/guides/publishing/submitting/submitting-your-lens">Submitting your Lens (older UI reference)</a>.</li>
+</ul>
+<p><small>Documentation checked 28 Dec 2026. Some editor menu names can change by version.</small></p>
+</main></body></html>

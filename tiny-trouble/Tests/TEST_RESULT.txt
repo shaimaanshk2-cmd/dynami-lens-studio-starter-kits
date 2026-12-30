@@ -1,0 +1,1 @@
+PASS: startup, full-screen touch, hit/miss, smile, tilt, stillness, triple-tap, 500-point ending, restart, timeout, life loss, face-loss pause/resume.

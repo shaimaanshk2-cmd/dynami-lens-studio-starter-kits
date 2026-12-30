@@ -1,0 +1,312 @@
+[
+  {
+    "title": "Room 13",
+    "intro": "A hotel guest is found dead. The elevator whispers your room number.",
+    "roles": [
+      "Receptionist",
+      "Magician",
+      "Pianist"
+    ],
+    "killer": 1,
+    "solution": "The magician's crescent badge matches the ghost's evidence. Both other characters had confirmed alibis.",
+    "questions": [
+      {
+        "clue": "The register says @0 signed in all night. A talking clock confirms it.",
+        "ask": "Whose character has a confirmed alibi?",
+        "answer": 0,
+        "why": "The register AND clock confirm the receptionist."
+      },
+      {
+        "clue": "@2 claims to have played piano. The piano played itself! Lobby footage shows the pianist eating cake the whole time.",
+        "ask": "Whose silly alibi is still confirmed?",
+        "answer": 2,
+        "why": "The piano was a red herring. The lobby footage clears the pianist."
+      },
+      {
+        "clue": "The ghost says the culprit wore a badge with a crescent. Receptionist: star. Magician: crescent. Pianist: sun.",
+        "ask": "Which character matches the badge?",
+        "answer": 1,
+        "why": "The crescent badge belongs to the magician."
+      }
+    ]
+  },
+  {
+    "title": "The Last Ward",
+    "intro": "A spectral patient is found dead in an abandoned hospital. A ghost refuses to pay its bill.",
+    "roles": [
+      "Nurse",
+      "Caretaker",
+      "Doctor"
+    ],
+    "killer": 2,
+    "solution": "The doctor matches the enchanted file clue, and both other characters have alibis.",
+    "questions": [
+      {
+        "clue": "@1 was filmed arguing with a vending machine. The recording covers the incident.",
+        "ask": "Which character has a confirmed alibi?",
+        "answer": 1,
+        "why": "The caretaker was on camera the whole time."
+      },
+      {
+        "clue": "@0 says the spooky footsteps were a squeaky trolley; a witness agrees.",
+        "ask": "Whose explanation checks out?",
+        "answer": 0,
+        "why": "The witness confirms the nurse's story."
+      },
+      {
+        "clue": "The enchanted file says 'the culprit's badge is blue.' Nurse: green. Caretaker: red. Doctor: blue.",
+        "ask": "Whose badge matches the clue?",
+        "answer": 2,
+        "why": "The doctor wears the blue badge."
+      }
+    ]
+  },
+  {
+    "title": "The Haunted Wedding",
+    "intro": "A guest is found dead at a wedding. The cake has started singing.",
+    "roles": [
+      "Photographer",
+      "Florist",
+      "DJ"
+    ],
+    "killer": 0,
+    "solution": "The photographer matches the silver-tag clue. The DJ's horrible playlist was innocent.",
+    "questions": [
+      {
+        "clue": "@2 was livestreaming a playlist of terrible love songs during the incident.",
+        "ask": "Whose alibi is recorded?",
+        "answer": 2,
+        "why": "The DJ's uninterrupted livestream confirms the alibi."
+      },
+      {
+        "clue": "@1 handed out flowers with the ghost bride, who confirms the story.",
+        "ask": "Whose witness backs them up?",
+        "answer": 1,
+        "why": "The ghost bride confirms the florist's alibi."
+      },
+      {
+        "clue": "The ghost bride says the culprit carries the only silver name tag. Photographer: silver. Florist: gold. DJ: bronze.",
+        "ask": "Who has the matching tag?",
+        "answer": 0,
+        "why": "The photographer has the silver tag."
+      }
+    ]
+  },
+  {
+    "title": "The Last Passenger",
+    "intro": "A phantom passenger is found dead on a midnight train. Nobody bought a ticket.",
+    "roles": [
+      "Conductor",
+      "Singer",
+      "Cleaner"
+    ],
+    "killer": 1,
+    "solution": "The singer matches the phantom ticket and the other two characters have alibis.",
+    "questions": [
+      {
+        "clue": "@2 is shown on the train's magic mirror cleaning a seat that keeps screaming.",
+        "ask": "Which character was seen elsewhere?",
+        "answer": 2,
+        "why": "The magic mirror confirms the cleaner's alibi."
+      },
+      {
+        "clue": "@0 was counting invisible tickets. Two ghosts confirm the conductor never left.",
+        "ask": "Whose strange story is confirmed?",
+        "answer": 0,
+        "why": "Two witnesses confirm the conductor's story."
+      },
+      {
+        "clue": "The phantom ticket reads 'the culprit rhymes with ringer.' Conductor, Singer, Cleaner.",
+        "ask": "Which role matches the rhyme?",
+        "answer": 1,
+        "why": "Singer rhymes with ringer."
+      }
+    ]
+  },
+  {
+    "title": "The Midnight Cinema",
+    "intro": "An actor is found dead at a haunted cinema. The audience is entirely skeletons.",
+    "roles": [
+      "Projectionist",
+      "Usher",
+      "Critic"
+    ],
+    "killer": 2,
+    "solution": "The ghost screen identified the critic, while the projectionist and usher were cleared.",
+    "questions": [
+      {
+        "clue": "@0 was recorded fixing a projector that only plays cat videos.",
+        "ask": "Which character has a recorded alibi?",
+        "answer": 0,
+        "why": "The recording clears the projectionist."
+      },
+      {
+        "clue": "@1 argued with a popcorn ghost. The concession camera confirms it.",
+        "ask": "Whose alibi is verified?",
+        "answer": 1,
+        "why": "The concession footage clears the usher."
+      },
+      {
+        "clue": "A cursed screen shows the culprit's role scrambled: T I C R I C. The skeletons boo.",
+        "ask": "Unscramble the role.",
+        "answer": 2,
+        "why": "The letters spell CRITIC."
+      }
+    ]
+  },
+  {
+    "title": "The Cursed Birthday",
+    "intro": "A guest is found dead at a birthday party. The candles relight themselves.",
+    "roles": [
+      "Entertainer",
+      "Baker",
+      "Guest"
+    ],
+    "killer": 0,
+    "solution": "The enchanted mirror identifies the entertainer. Both other characters had alibis.",
+    "questions": [
+      {
+        "clue": "@1 spent the entire incident wrestling a cake that kept growing. A camera caught it.",
+        "ask": "Whose alibi is confirmed?",
+        "answer": 1,
+        "why": "The kitchen camera clears the baker."
+      },
+      {
+        "clue": "@2 was singing karaoke with a ghost. The ghost recorded the song.",
+        "ask": "Which character has a witness?",
+        "answer": 2,
+        "why": "The recording confirms the guest's alibi."
+      },
+      {
+        "clue": "In the mirror, birthday candles spell R E N I A T R E T N E. Read it backwards.",
+        "ask": "Which role does the mirror reveal?",
+        "answer": 0,
+        "why": "The entertainer is the role spelled in the mirror."
+      }
+    ]
+  },
+  {
+    "title": "The Haunted Museum",
+    "intro": "A curator is found dead after closing. A portrait suddenly asks for Wi-Fi.",
+    "roles": [
+      "Guard",
+      "Artist",
+      "Guide"
+    ],
+    "killer": 2,
+    "solution": "The guide matches the portrait's evidence, while the guard and artist are cleared.",
+    "questions": [
+      {
+        "clue": "@1 was drawing a portrait that refused to sit still. The magic gallery camera confirms it.",
+        "ask": "Who has a verified alibi?",
+        "answer": 1,
+        "why": "The gallery camera clears the artist."
+      },
+      {
+        "clue": "@0 was reporting a haunted statue to security. The recording is continuous.",
+        "ask": "Whose character is cleared by the recording?",
+        "answer": 0,
+        "why": "The security recording clears the guard."
+      },
+      {
+        "clue": "The talking portrait says the culprit carries a yellow badge. Guard: black. Artist: purple. Guide: yellow.",
+        "ask": "Which character matches the portrait's clue?",
+        "answer": 2,
+        "why": "The guide carries the yellow badge."
+      }
+    ]
+  },
+  {
+    "title": "The Witch's Cafe",
+    "intro": "A customer is found dead in a cursed cafe. The espresso machine speaks Latin.",
+    "roles": [
+      "Barista",
+      "Fortune Teller",
+      "Cashier"
+    ],
+    "killer": 1,
+    "solution": "The fortune teller fits the crystal ball's clue and the other two characters had verified alibis.",
+    "questions": [
+      {
+        "clue": "@2 was scanning a ghost's loyalty card. The receipt camera confirms the entire incident.",
+        "ask": "Which character has a recorded alibi?",
+        "answer": 2,
+        "why": "The receipt camera clears the cashier."
+      },
+      {
+        "clue": "@0 was serving a floating coffee cup. Three ghosts witnessed it.",
+        "ask": "Whose story is confirmed by witnesses?",
+        "answer": 0,
+        "why": "The witnesses clear the barista."
+      },
+      {
+        "clue": "The crystal ball says the culprit's job predicts tomorrow. Barista, Fortune Teller, Cashier.",
+        "ask": "Which role fits the riddle?",
+        "answer": 1,
+        "why": "A fortune teller predicts the future."
+      }
+    ]
+  },
+  {
+    "title": "The Frozen Manor",
+    "intro": "A visitor is found dead in a frozen manor. The fireplace is complaining about the cold.",
+    "roles": [
+      "Butler",
+      "Chef",
+      "Gardener"
+    ],
+    "killer": 0,
+    "solution": "The butler matches the enchanted fireplace clue. The chef and gardener are cleared.",
+    "questions": [
+      {
+        "clue": "@2 held a conversation with a snowman that had opinions. The garden mirror recorded it.",
+        "ask": "Which character has an alibi?",
+        "answer": 2,
+        "why": "The garden mirror clears the gardener."
+      },
+      {
+        "clue": "@1 was making soup for a ghost. The enchanted kitchen clock confirms it.",
+        "ask": "Whose alibi checks out?",
+        "answer": 1,
+        "why": "The kitchen clock confirms the chef's alibi."
+      },
+      {
+        "clue": "The fireplace says the culprit's name tag starts with B. Butler, Chef, Gardener.",
+        "ask": "Who matches the clue?",
+        "answer": 0,
+        "why": "Butler starts with B."
+      }
+    ]
+  },
+  {
+    "title": "The Phantom Stream",
+    "intro": "A streamer character is found dead in a haunted studio. The chat is still typing.",
+    "roles": [
+      "Editor",
+      "Moderator",
+      "Presenter"
+    ],
+    "killer": 1,
+    "solution": "The moderator fits the ghost chat's clue. The editor and presenter were cleared.",
+    "questions": [
+      {
+        "clue": "@0 was editing a clip of a ghost doing a dance. A continuous recorded screen confirms it.",
+        "ask": "Who has a verified alibi?",
+        "answer": 0,
+        "why": "The recording clears the editor."
+      },
+      {
+        "clue": "@2 was hosting a quiz for a ghost audience. The uninterrupted replay confirms it.",
+        "ask": "Which other character is cleared?",
+        "answer": 2,
+        "why": "The quiz replay clears the presenter."
+      },
+      {
+        "clue": "The ghost chat spells 'M O D' and says the culprit's job manages the chat.",
+        "ask": "Which role fits the clue?",
+        "answer": 1,
+        "why": "The moderator manages the chat."
+      }
+    ]
+  }
+]

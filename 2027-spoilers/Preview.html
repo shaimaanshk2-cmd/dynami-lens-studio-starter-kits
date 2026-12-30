@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027 Spoilers — Tap Roulette</title><style>
+@font-face{font-family:Gabarito;src:url('Fonts/Gabarito-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Gabarito;src:url('Fonts/Gabarito-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Fredoka;src:url('Fonts/Fredoka-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Balsamiq Sans';src:url('Fonts/BalsamiqSans-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#131019;color:white;font:16px system-ui,sans-serif}.stage{width:min(100%,440px)}h1{font-size:23px;margin:0 0 4px}.sub{font-size:13px;color:#bcb5c8;margin:0 0 14px}.phone{aspect-ratio:9/16;border:2px solid #57515f;border-radius:28px;background:radial-gradient(ellipse at 48% 65%,#666174,#302939 63%);position:relative;overflow:hidden;cursor:pointer}.silhouette{position:absolute;top:44%;left:50%;transform:translateX(-50%);width:42%;height:33%;border-radius:50% 50% 45% 45%;background:#b8a6b7;opacity:.38}.silhouette:after{content:"";position:absolute;top:90%;left:-42%;width:184%;height:83%;border-radius:48% 48% 10% 10%;background:#b8a6b7}.camera-label{position:absolute;top:69%;width:100%;text-align:center;font-size:12px;color:#ddd3de}.card{position:absolute;container-type:inline-size;width:84%;aspect-ratio:1429/1100;top:9%;left:8%;background:url('Assets/roulette_card.png') center/100% 100% no-repeat;text-align:center;font-family:Gabarito,system-ui,sans-serif;font-weight:500;color:#100c15}.line{position:absolute;display:flex;justify-content:center;align-items:center;line-height:1.12;overflow-wrap:break-word;text-align:center;font-weight:500}.month{left:33%;right:33%;top:37.3%;height:6.9%;font-family:Fredoka,system-ui,sans-serif;font-size:4.3cqw;font-weight:500;color:#fff5e4}.prediction{left:21%;right:29%;top:46%;height:22%;font-family:Gabarito,system-ui,sans-serif;font-weight:600;font-size:5.8cqw;letter-spacing:0;line-height:1.12}.status{left:31%;right:33%;top:70%;height:6.2%;font-family:"Balsamiq Sans",system-ui,sans-serif;font-weight:700;font-size:3.9cqw}.progress{left:26%;right:26%;top:79.4%;height:4.9%;font-family:Gabarito,Arial,sans-serif;font-weight:500;font-size:2.8cqw;color:#fff5e4;white-space:nowrap}.instruction{left:23%;right:23%;top:87.5%;height:9.5%;font-family:Gabarito,system-ui,sans-serif;font-weight:500;font-size:4.8cqw;letter-spacing:0}.burst{left:74%;right:15%;top:65%;height:11%;font-size:8cqw;font-weight:600;transform:rotate(-10deg)}button{margin-top:12px;width:100%;border:2px solid black;background:#d8ff00;color:#151018;padding:12px 8px;border-radius:14px;font-family:Gabarito,system-ui,sans-serif;font-weight:500;cursor:pointer;font-size:16px}
+</style></head><body>
+<div class="stage"><h1>2027 Spoilers</h1><p class="sub">Offline game preview · Tap once per month · No camera required.</p><div class="phone" id="phone" role="button" tabindex="0" aria-label="Tap to play"><div class="silhouette"></div><div class="camera-label">Selfie camera area</div><div class="card"><div id="monthText" class="line month"></div><div id="predictionText" class="line prediction"></div><div id="statusText" class="line status"></div><div id="progressText" class="line progress"></div><div id="instructionText" class="line instruction"></div><div class="line burst">!</div></div></div><button id="tap">Tap screen</button></div>
+<script>
+var events={},global={touchSystem:{touchBlocking:false}};
+var vec4=function(r,g,b,a){this.css='rgba('+Math.round(r*255)+','+Math.round(g*255)+','+Math.round(b*255)+','+a+')'};
+var print=console.log.bind(console);
+var script={spinSeconds:1.3,enableFullScreenTap:true,createEvent:function(name){return{bind:function(fn){events[name]=fn}}}};
+['monthText','predictionText','instructionText','progressText','statusText'].forEach(function(name){
+ const el=document.getElementById(name),fill={};Object.defineProperty(fill,'color',{set(v){el.style.color=v.css}});
+ const obj={textFill:fill};Object.defineProperty(obj,'text',{set(v){el.textContent=v; if(name==='predictionText'){el.style.fontSize=(v.length>35?4.5:v.length>22?5.2:6.1)+'cqw'}},get(){return el.textContent}});script[name]=obj;
+});
+</script><script src="Scripts/Spoilers2027.js"></script><script>
+events.OnStartEvent();
+document.getElementById('tap').onclick=document.getElementById('phone').onclick=()=>events.TapEvent();
+document.getElementById('phone').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();events.TapEvent()}};
+let last=performance.now();function update(t){events.UpdateEvent({getDeltaTime:()=> (t-last)/1000});last=t;requestAnimationFrame(update)}requestAnimationFrame(update);
+</script></body></html>
